@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Business Name Generator</title>
+  <meta name="description" content="Generate creative business, app, or product names instantly — free AI-style name ideas.">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f2f2f2; color: #222; }
+    .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+    h1 { text-align: center; }
+    input, select, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #007bff; color: white; cursor: pointer; border: none; }
+    button:hover { background: #0056b3; }
+    .result { background: #f8f8f8; padding: 10px; margin: 8px 0; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Free Business Name Generator</h1>
+    <p>Type a few keywords below (like <strong>coffee</strong>, <strong>fitness</strong>, or <strong>tech</strong>), then click Generate!</p>
+    <input type="text" id="keywords" placeholder="Enter keywords...">
+    <select id="style">
+      <option value="modern">Modern</option>
+      <option value="fun">Fun</option>
+      <option value="professional">Professional</option>
+    </select>
+    <button id="generate">Generate Names</button>
+
+    <h2>Ideas:</h2>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const adjectives = ["Bright","Swift","Happy","Blue","Smart","Bold","Fresh","Clever","Prime","Urban"];
+    const nouns = ["Works","Labs","Hub","World","Shop","Tech","Nest","Flow","Studio","Zone"];
+    const suffixes = ["ly","io","ify","up","gen","hub"];
+
+    function generateNames(keywords, style) {
+      const keys = keywords.split(",").map(k => k.trim()).filter(k => k.length);
+      const names = [];
+      for (let i = 0; i < 20; i++) {
+        const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const noun = nouns[Math.floor(Math.random() * nouns.length)];
+        const suf = suffixes[Math.floor(Math.random() * suffixes.length)];
+        const kw = keys.length ? keys[Math.floor(Math.random() * keys.length)] : "";
+        const name = [adj, kw, noun].filter(Boolean).join(" ");
+        const formatted = name.replace(/\s+/g, "");
+        names.push(formatted + (Math.random() > 0.5 ? suf : ""));
+      }
+      return [...new Set(names)];
+    }
+
+    document.getElementById("generate").addEventListener("click", () => {
+      const kw = document.getElementById("keywords").value;
+      const style = document.getElementById("style").value;
+      const results = generateNames(kw, style);
+      const container = document.getElementById("results");
+      container.innerHTML = results.map(n => `<div class='result'>${n}</div>`).join("");
+    });
+  </script>
+</body>
+</html>
